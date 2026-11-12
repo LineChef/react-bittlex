@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { loadPage, BUNDLE } from '../docs/bundle.ts'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import rehypeSlug from 'rehype-slug'
 import type { Components } from 'react-markdown'
 import { Link } from 'react-router'
 import './PageContent.less'
@@ -64,7 +65,7 @@ function PageContent({ route }: PageContentProps) {
 
   return (
     <div className="Page-content">
-        <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}  >
+        <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSlug]} components={components}  >
             {content}
         </ReactMarkdown>
     </div>

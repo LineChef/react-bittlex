@@ -22,7 +22,12 @@ function NavItem({ node }: NavItemProps) {
     <li className={`Nav-list-item ${isOpen ? 'open' : ''}`}>
 
         <div className={`Nav-section ${isOpen ? 'open' : ''}`} onClick={() => {if(hasChildren) {setIsOpen(!isOpen)}}}>
-            <NavLink className={({ isActive }) => `Nav-list-item-link ${isActive ? 'Nav-list-item-link-active' : ''}`} to={`/${node.route}`} end={true}>{node.title}</NavLink>
+            { node.folder ?  (
+                 <span className="Nav-list-item-link" >{node.title}</span>
+              ) : (
+                 <NavLink className={({ isActive }) => `Nav-list-item-link ${isActive ? 'Nav-list-item-link-active' : ''}`} to={`/${node.route}`} end={true}>{node.title}</NavLink>
+              )
+            }
             {hasChildren && (
                 <button className="Nav-list-item-toggle" type="button" aria-label="Toggle Item Navigation">
                     <svg className="chevron-down" width="24px" height="24px" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
