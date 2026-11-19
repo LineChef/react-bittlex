@@ -4,13 +4,14 @@ import { loadManifest } from '../../docs/bundle.ts'
 import type { Manifest } from '../../docs/types.ts'
 import NavItem from '../navitem/NavItem.tsx'
 
-// get the Nav data
+// get the Nav data and render the Nav
 function Nav() {
   const [ error, setError ] = useState<Error | null>( null )
   const [ manifest, setManifest ] = useState<Manifest | null>( null )
   const [ isCollapsed, setIsCollapsed ] = useState<boolean>(false)
 
   useEffect(() => {
+    // load the manifest
     loadManifest().then(setManifest).catch((e) => {
       if (e instanceof Error) {
         setError(e)
@@ -31,11 +32,13 @@ function Nav() {
     return <p>loading...</p>
   }
 
-  console.log('Navigation')
-  console.log(manifest.nav)
+  // console.log('Navigation')
+  // console.log(manifest.nav)
 
   return (
+    /* toggle the 'closed' class */
     <nav className={`Nav ${isCollapsed ? 'closed' : ''}`} aria-label="Primary Navigation">
+      {/* onclick set isCollapsed to the opposite of it's last known value, toggles true/false */}
       <div className="Nav-header" onClick={() => setIsCollapsed(!isCollapsed)}>
          <h2 className="Nav-title">G2 BittleX</h2>
          <button

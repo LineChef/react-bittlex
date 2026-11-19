@@ -20,7 +20,7 @@ export type Audience = 'visitor' | 'builder' | 'contributor'
 // what a page is
 export type Kind = 'overview' | 'guide' | 'reference' | 'concept'
 
-// sidebar group on a top-level nav node
+// top-level nav node
 export type TopGroup =
   | 'Start here'
   | 'Build and operate'
@@ -53,7 +53,6 @@ export interface PageEntry {
   images?: string[]
 }
 
-// NavNode
 // one node in the manifest's nav tree
 export interface NavNode {
   route: string
@@ -62,10 +61,10 @@ export interface NavNode {
   order: number
   folder?: boolean
   group?: string // a TopGroup on top-level nodes, a folder README group label on children
-  children?: NavNode[]
+  children?: NavNode[] // refers to itself. this is a recursive type. A nodes children are more nodes.
 }
 
-// AssetType (asset type)
+// AssetType
 export type AssetType =
   | 'png'
   | 'jpg'
@@ -75,7 +74,6 @@ export type AssetType =
   | 'pdf'
   | 'html'
 
-// Asset
 // one item from the manifest's assets list
 export interface Asset {
   path: string
@@ -86,7 +84,7 @@ export interface Asset {
   usedBy?: string[]
 }
 
-// Latest
+// Latest (the current docs build)
 
 export interface Latest {
   version: string
@@ -98,7 +96,6 @@ export interface Latest {
   assetCount: number
 }
 
-// Manifest
 // The site's table of contents (nav tree, pages, assets)
 export interface Manifest {
   version: string
@@ -112,7 +109,6 @@ export interface Manifest {
   assets: Asset[]
 }
 
-// SearchRecord
 // one record from search.json
 export interface SearchRecord {
   route: string

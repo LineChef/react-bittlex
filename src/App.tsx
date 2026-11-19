@@ -3,13 +3,13 @@ import Nav from './components/nav/Nav.tsx'
 import Page from './pages/Page.tsx'
 import './App.less'
 
-// get the Page data
+// renders Nav and Main inside the App wrapper
 function App() {
-
     return (
         <div className="App">
             <Nav />
             <main className="App-content">
+                {/* One catch-all route: every URL renders the Page template */}
                 <Routes>
                     <Route path="*" element={<Page />} />
                 </Routes>

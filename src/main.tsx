@@ -2,6 +2,8 @@ import './styles/global.less'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.tsx'
+/* BroserRouter reads the url, keeps track of current location, path, hash, query string.  */
+/* changes the url without relaoding the page using History API */
 import { BrowserRouter } from 'react-router'
 
 
@@ -21,6 +23,9 @@ if (rootElement === null) {
 
 createRoot(rootElement).render(
   <StrictMode>
+    {/* Base_URL is defined in the vite.confir */}
+    {/* basename is a prop that BrowserRouter accepts */}
+    {/* it's the url prefix the browser should ignore "/react-bittlex/" */}
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <App />
     </BrowserRouter>
