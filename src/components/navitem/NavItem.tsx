@@ -5,6 +5,7 @@ import type { NavNode } from '../../docs/types.ts'
 
 export interface NavItemProps {
     node: NavNode // a single NavNode
+    fixMobileNavLinks: () => void // function from Nav that closes the nav on phones
 }
 
 // check if this node, or any descendant is the current page (recursive helper)
@@ -19,7 +20,8 @@ function isInside(node: NavNode, pathname: string): boolean {
 }
 
 // render one nav row and recursively, its children
-function NavItem({ node }: NavItemProps) {
+// fixMobileNavLinks comes from Nav through props, and is passed down again to each child
+function NavItem({ node, fixMobileNavLinks }: NavItemProps) {
   const location = useLocation()
   // check if the node contains children
   const hasChildren = node.children && node.children.length > 0
@@ -41,7 +43,7 @@ function NavItem({ node }: NavItemProps) {
                 // it changes the url without reloading the page
                 // knows if its "to" matches the current URL and sets the isActive value
                 // end={true} says, only match the exact path. otherwise a link's parent would also count as a match (/guides vs /guide/attachments) for example
-                 <NavLink className={({ isActive }) => `Nav-list-item-link ${isActive ? 'Nav-list-item-link-active' : ''}`} to={`/${node.route}`} end={true}>{node.title}</NavLink>
+                 <NavLink className={({ isActive }) => `Nav-list-item-link ${isActive ? 'Nav-list-item-link-active' : ''}`} to={`/${node.route}`} end={true} onClick={fixMobileNavLinks}>{node.title}</NavLink>
               )
             }
 
@@ -61,7 +63,8 @@ function NavItem({ node }: NavItemProps) {
                 {/* for each child, render a NavItem */}
                 {node.children?.map((child) => (
                     /* key={child.route} gives react a unique id per item */
-                    <NavItem key={child.route} node={child} />
+                    /* pass fixMobileNavLinks function down so each NavItem's link can call it */
+                    <NavItem key={child.route} node={child} fixMobileNavLinks={fixMobileNavLinks} />
                 ))}
             </ul>
         )}

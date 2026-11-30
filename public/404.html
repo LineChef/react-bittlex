@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>g2bittlex</title>
+    <script>
+      // GitHub Pages runs this file when someone opens an address with no matching file,
+      // for example https://linechef.github.io/react-bittlex/guides/api-setup?v=2#install
+      // It sends the visitor to the app's index.html with the path moved into the query string:
+      // https://linechef.github.io/react-bittlex/?/guides/api-setup?v=2#install
+      // the script in index.html then restores the real path before React starts
+
+      var segmentCount = 1 // how many folders deep the app lives: 1 = /react-bittlex
+      // console.log('segmentCount', segmentCount)
+      var l = window.location
+      // console.log('l', l)
+      var search = l.search // everything from the ? onward: '?v=2' (empty string if there is none)
+      // console.log('search', search)
+      var hash = l.hash // everything from the # onward: '#install' (empty string if there is none)
+      // console.log('hash', hash)
+      var parts = l.pathname.split('/') // the path split at every / ['', 'react-bittlex', 'guides', 'api-setup'] (the first item is '' because the path starts with a /)
+      // console.log('parts', parts)
+      var rest = parts.slice(1 + segmentCount).join('/') // the pieces after the app's folder, joined back together: 'guides/api-setup'
+      // console.log('rest', rest)
+      var base = parts.slice(0, 1 + segmentCount).join('/') // the app's folder: the first 2 pieces ('' and 'react-bittlex') joined: '/react-bittlex'
+      // console.log('base', base)
+      var newUrl = l.protocol + '//' + l.host + base + '/?/' + rest + search + hash // the new full Url
+      // console.log('newUrl', l.protocol + '//' + l.host + base + '/?/' + rest + search + hash)
+      l.replace(newUrl) // replace the url with the new full url
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -29,7 +29,7 @@ export async function loadPage(route: string): Promise<string> {
     const response = await fetch(`${BUNDLE}/pages/${name}.md?v=${manifest.version}`)
 
     if (response.status === 404) {
-        throw Error('not-found')
+        throw Error('page not found')
     }
 
     if (!response.ok) {

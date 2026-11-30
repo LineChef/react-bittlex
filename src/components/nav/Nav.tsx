@@ -10,6 +10,16 @@ function Nav() {
   const [ manifest, setManifest ] = useState<Manifest | null>( null )
   const [ isCollapsed, setIsCollapsed ] = useState<boolean>(false)
 
+  // closes the nav after a link is tapped, but only on phones
+  // passed down to every NavItem as a prop, because isCollapsed lives here in Nav
+  function fixMobileNavLinks() {
+    const isMobile = window.matchMedia('(max-width: 767px)');
+    if (isMobile.matches) {
+      // a tap on a link should close the nav
+      setIsCollapsed(true)
+    }
+  }
+
   useEffect(() => {
     // load the manifest
     loadManifest().then(setManifest).catch((e) => {
@@ -57,7 +67,7 @@ function Nav() {
       <ul className="Nav-list">
         {/* create an li for each Nav node */}
         {manifest.nav.map((node) => (
-          <NavItem key={node.route} node={node} />
+          <NavItem key={node.route} node={node} fixMobileNavLinks={fixMobileNavLinks} />
         ))}
       </ul>
     </nav>

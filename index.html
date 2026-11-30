@@ -5,6 +5,23 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>g2bittlex</title>
+    <script type="text/javascript">
+      // runs before React starts. 404.html sends deep links here as
+      // /react-bittlex/?/guides/api-setup?v=2#install and this puts the real path back
+      // in the address bar so the router shows the right page
+      var l = window.location
+      // a normal visit has no query string, so only act when the search starts with '?/'
+      if (l.search[1] === '/') {
+        // l.pathname is '/react-bittlex/'
+        // l.search.slice(2) drops the '?/' and leaves 'guides/api-setup?v=2'
+        // l.hash is '#install'
+        // newUrl is '/react-bittlex/guides/api-setup?v=2#install'
+        var newUrl = l.pathname + l.search.slice(2) + l.hash
+        // console.log('newUrl', newUrl)
+        // swap the address bar without reloading the page (the router reads it next)
+        window.history.replaceState(null, null, newUrl)
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
